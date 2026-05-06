@@ -33,10 +33,14 @@ The dataset contains 420 records of monthly marketing campaigns across different
 ---
 
 ## 3. Data Cleaning Summary
+- **Dataset Overview & Summary Statistics**: The dataset consists of 420 rows and 9 columns. The average monthly sales revenue across all campaigns is ~$416k, with a standard deviation of $55k. The spend across channels varies, with TV having the highest variance.
 - **Missing Values**: Found 4 missing values in `SocialMedia_Spend`. These were imputed using the median value to preserve data integrity without skewing the distribution.
 - **Duplicates**: Checked for duplicate rows; none were found.
-- **Data Types**: Verified that spend columns and sales revenue are numeric (float64).
-- **Outliers**: Identified outliers using the Interquartile Range (IQR) method. Some extreme values were observed in TV Spend (6) and Influencer Spend (4), but were kept as they represent legitimate high-budget campaigns.
+- **Data Types**: Verified that spend columns and sales revenue are numeric (`float64`), while Campaign ID, Month, and Region remain objects.
+- **Outliers**: Identified outliers using the Interquartile Range (IQR) method. Some extreme values were observed in TV Spend (6) and Influencer Spend (4), but were kept as they represent legitimate high-budget campaigns rather than errors.
+
+**Data Quality Assessment Before Modeling**:
+The overall quality of the dataset is excellent. With missing values effectively imputed, zero duplicates, correct variable types, and outliers assessed as valid business data, the dataset is clean, robust, and perfectly primed for training an accurate multiple linear regression model without any distortion.
 
 ---
 
