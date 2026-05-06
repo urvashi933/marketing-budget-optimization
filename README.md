@@ -45,17 +45,19 @@ The overall quality of the dataset is excellent. With missing values effectively
 ---
 
 ## 4. Exploratory Data Analysis (EDA) Insights
-- **Distributions**:
-  - `Sales_Revenue` is roughly normally distributed, peaking around 420k.
-  - Spend distributions vary, with some channels like TV having a wider range of spend compared to others.
-- **Scatter Plots**:
-  - There is a strong, visible positive linear relationship between `Radio_Spend` and `Sales_Revenue`.
-  - `SearchAds_Spend` also shows a distinct upward trend with sales.
-  - `Influencer_Spend` appears heavily scattered with no clear trend line, indicating a weak relationship with sales.
+Visualizations for the following analyses are saved in the `images/` directory.
+
+- **Distribution of Sales or Revenue**: 
+  - *Interpretation*: The `sales_distribution.png` shows that `Sales_Revenue` is roughly normally distributed, peaking symmetrically around the average of $420k. This indicates a healthy, stable sales environment without extreme positive or negative skews.
+- **Distribution of Each Marketing Spend Channel**:
+  - *Interpretation*: The `spend_distributions.png` shows that the budgets allocated to TV, Radio, and Social Media are relatively evenly distributed across campaigns. TV Spend has the widest range, while Influencer Spend is typically clustered at lower amounts.
+- **Scatter Plot of Each Channel vs Sales**:
+  - *Interpretation*: The `scatter_channel_vs_sales.png` plots reveal a strong, visible positive linear relationship between `Radio_Spend` and `Sales_Revenue`. `SearchAds_Spend` also shows a distinct upward trend with sales. Conversely, `Influencer_Spend` appears heavily scattered with no clear trend line, indicating a weak relationship.
 - **Correlation Heatmap**:
-  - `Radio_Spend` has the highest correlation with `Sales_Revenue`.
-  - `SearchAds_Spend` and `TV_Spend` also show moderate to strong positive correlations.
-  - `Influencer_Spend` shows the lowest correlation, confirming the scatter plot observation.
+  - *Interpretation*: The `correlation_heatmap.png` quantifies the scatter plot visuals. `Radio_Spend` has the highest positive correlation with `Sales_Revenue`. `SearchAds_Spend` and `TV_Spend` also show moderate to strong positive correlations. `Influencer_Spend` shows the lowest correlation near zero.
+
+**Channel-Wise Impact Discussion**:
+Based on the visual EDA, Radio and Search Ads appear to be the primary drivers of sales. When spending increases in these two channels, sales revenue reliably scales upwards. TV provides a moderate, reliable impact. Social Media provides minimal impact. Influencer marketing shows virtually no predictable impact on sales, as high influencer spend campaigns frequently yield the same sales as low influencer spend campaigns.
 
 *(Visualizations are available in the `images/` directory.)*
 
