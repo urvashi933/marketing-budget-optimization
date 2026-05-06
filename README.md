@@ -104,23 +104,34 @@ Channels with coefficients greater than 1.0 generate positive gross revenue retu
 ---
 
 ## 8. Budget Recommendation
-Based on the regression analysis and coefficient weights, we recommend the following strategic budget adjustments:
+From a Business Analyst perspective, the objective is to optimize the marketing mix to maximize total Sales Revenue without necessarily increasing the total marketing budget. Based on our regression coefficients, here are the strategic recommendations:
 
-1. **Increase Budget For**:
-   - **Radio**: This is the top-performing channel. Reallocate funds here to maximize overall revenue.
-   - **Search Ads**: The second most effective channel. Continuing to scale search ads will yield highly predictable and profitable returns.
-2. **Decrease Budget For**:
-   - **Influencers**: This channel is highly ineffective based on the data. It has the lowest correlation to sales and the lowest model coefficient.
-3. **Ineffective Channels**:
-   - **Influencer Spend** appears largely ineffective. Unless it serves an unmeasured top-of-funnel brand awareness goal, direct-response budget should be pulled from this channel.
-   - **Social Media Spend** (0.70) is also underperforming relative to its cost, returning less than $1 in revenue for every $1 spent.
-4. **Risks to Consider**:
-   - **Saturation/Diminishing Returns**: Linear regression assumes a straight line forever. In reality, scaling Radio spend 10x might saturate the audience and lower the ROI. Incremental scaling is advised.
-   - **Attribution Overlap**: Customers might hear a Radio ad but click a Search Ad to buy. Reducing Social or Influencer spend might indirectly hurt Search Ad performance if those channels are assisting the final conversion.
-5. **Additional Data Needed**:
-   - Customer acquisition cost (CAC) per channel.
-   - Profit margins (to calculate true net ROI, not just gross revenue).
-   - Time-series or attribution window data to see how channels interact over time.
+### 1. Channels That Should Receive MORE Budget
+- **Radio Spend**
+  - **Analysis**: Radio is the highest performing asset in the portfolio, returning $3.41 for every $1.00 spent.
+  - **Recommended Action**: Shift 20-30% of the budget currently allocated to underperforming channels directly into Radio, monitoring closely for audience saturation.
+- **Search Ads Spend**
+  - **Analysis**: Search Ads act as a strong secondary driver of intent-based purchases, returning $2.67 per $1.00 spent.
+  - **Recommended Action**: Incrementally scale the Search Ads budget by 10-15% next quarter.
+
+### 2. Channels That Should Receive LESS Budget (Ineffective Channels)
+- **Influencer Spend**
+  - **Analysis**: Influencer marketing is definitively the most ineffective channel. It returns only $0.20 per $1.00 spent, actively destroying ROI.
+  - **Recommended Action**: Eliminate or drastically reduce Influencer spend (cut by 80%+). Only retain influencers if they are strictly tied to performance-based affiliate payouts rather than upfront fees.
+- **Social Media Spend**
+  - **Analysis**: Social Media returns $0.70 per $1.00 spent, operating at a gross loss.
+  - **Recommended Action**: Decrease Social Media budget by 30-40%. 
+
+### 3. Business Risks to Consider Before Changing Budgets
+- **Analysis**: The regression model assumes linear growth, but marketing channels experience diminishing returns. Furthermore, the model does not account for multi-touch attribution (e.g., a customer might discover the brand via an Influencer but convert via a Search Ad).
+- **Recommended Action**: Do not reduce Social/Influencer budgets to absolute zero immediately. Instead, phase the budget shift over a 3-month period while closely monitoring Search Ad conversion rates to ensure there is no hidden dependency.
+
+### 4. Additional Data Needed to Improve Analysis
+- **Analysis**: Gross revenue coefficients do not tell the whole story of true profitability.
+- **Recommended Action**: To provide a fully accurate net-ROI model in the future, the data engineering team should provide:
+  - Profit margins (Cost of Goods Sold).
+  - Time-series data (to measure long-term customer lifetime value vs. immediate campaign sales).
+  - Multi-touch attribution data to track the full customer journey.
 
 ---
 
