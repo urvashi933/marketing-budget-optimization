@@ -85,17 +85,21 @@ The model was evaluated on the 20% test set using standard regression metrics:
 ---
 
 ## 7. Coefficient Interpretation & ROI Analysis
-The model generated the following coefficients:
+The model generated the following coefficients, which serve as a proxy for the **Return on Ad Spend (ROAS)** for each channel:
+
 1. **Radio_Spend**: `3.41`
 2. **SearchAds_Spend**: `2.67`
 3. **TV_Spend**: `1.45`
 4. **SocialMedia_Spend**: `0.70`
 5. **Influencer_Spend**: `0.20`
 
-**Interpretation**:
-- If the coefficient of **Radio Spend** is **3.41**, it means that for every additional $1,000 spent on Radio, Sales Revenue increases by **$3,410**, holding all other channels constant.
-- **Radio** and **Search Ads** are the most efficient channels, delivering the highest return on ad spend (ROAS).
-- **Influencer Spend** is the least efficient, bringing in only **$200** for every $1,000 spent, which likely results in a negative net ROI when factoring in the cost of the goods/services sold.
+**Channel Efficiency and Relative Impact**:
+- **Radio** and **Search Ads** are the **most efficient** channels. Based on the model coefficients, they have the highest relative impact. For every additional $1,000 spent on Radio, Sales Revenue increases by **$3,410** (a 3.41x ROAS). For Search Ads, every $1,000 generates **$2,670** (a 2.67x ROAS).
+- **TV Spend** operates at a moderate, positive efficiency, returning **$1,450** per $1,000 spent (1.45x ROAS).
+- **Social Media** and **Influencers** are the **least efficient** channels. Social Media returns only **$700** for every $1,000 spent (0.70x ROAS), meaning it actively loses money on a gross revenue basis. Influencer Spend is the absolute weakest, bringing in a dismal **$200** for every $1,000 spent (0.20x ROAS). 
+
+**Interpretation Summary**: 
+Channels with coefficients greater than 1.0 generate positive gross revenue returns, while those below 1.0 (Social Media, Influencers) are highly inefficient and cannibalize the marketing budget.
 
 ---
 
