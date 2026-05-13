@@ -1,6 +1,43 @@
-# Marketing Budget Optimization using Linear Regression
+# 📈 Marketing Budget Optimization System
 
-## 1. Project Overview & Business Problem
+<p align="center">
+  <a href="#project-title"><b>Project Title</b></a> •
+  <a href="#business-problem"><b>Business Problem</b></a> •
+  <a href="#dataset-sources"><b>Sources</b></a> •
+  <a href="#dataset-description"><b>Dataset</b></a> •
+  <a href="#tools-and-libraries"><b>Tools</b></a> •
+  <a href="#steps-performed"><b>Pipeline</b></a> •
+  <a href="#data-cleaning-summary"><b>Methodology</b></a> •
+  <a href="#exploratory-data-analysis-eda-insights"><b>EDA Insights</b></a> •
+  <a href="#model-evaluation-results"><b>Evaluation</b></a> •
+  <a href="#coefficient-interpretation--roi-analysis"><b>ROI Analysis</b></a> •
+  <a href="#budget-recommendation"><b>Recommendations</b></a> •
+  <a href="#how-to-run-the-project"><b>Run Project</b></a>
+</p>
+
+---
+
+## 📌 Navigation
+- [Project Title](#project-title)
+- [Business Problem](#business-problem)
+- [Dataset Sources](#dataset-sources)
+- [Dataset Description](#dataset-description)
+- [Tools & Libraries](#tools-and-libraries)
+- [Steps Performed](#steps-performed)
+- [Data Cleaning Summary](#data-cleaning-summary)
+- [Exploratory Data Analysis](#exploratory-data-analysis-eda-insights)
+- [Regression Model Summary](#regression-model-summary)
+- [Model Evaluation](#model-evaluation-results)
+- [ROI Analysis](#coefficient-interpretation--roi-analysis)
+- [Budget Recommendations](#budget-recommendation)
+- [Execution Guide](#how-to-run-the-project)
+
+## Project Title
+Marketing Budget Optimization and ROI Prediction Analysis
+
+
+
+## Business Problem
 **Business Problem**: A company allocates its marketing budget across various channels: TV, Radio, Social Media, Search Ads, and Influencer marketing. The leadership team needs to understand which of these channels yields the highest return on investment (ROI) and how future budgets should be distributed to maximize total sales revenue.
 
 **Why optimization is important**: Marketing budgets are finite. Over-investing in an underperforming channel or under-investing in a high-performing one leads to suboptimal sales. Optimization ensures that every dollar spent generates the maximum possible revenue.
@@ -17,7 +54,14 @@
 
 ---
 
-## 2. Dataset Description
+## Dataset Sources
+The primary marketing dataset used for this analysis is sourced from the following repository:
+- **Direct Link:** [Dataset Folder](https://drive.google.com/drive/folders/1XC-00liRViTlyeFaig3mYTkQcBrheph6?usp=sharing)
+- **Primary File:** `part_4_marketing_budget_optimization.csv`
+
+---
+
+## Dataset Description
 The dataset contains 420 records of monthly marketing campaigns across different regions.
 - **CampaignID**: Unique identifier.
 - **Month / Region**: Temporal and spatial data.
@@ -32,7 +76,30 @@ The dataset contains 420 records of monthly marketing campaigns across different
 
 ---
 
-## 3. Data Cleaning Summary
+## 🛠️ Tools and Libraries
+The following technological stack was utilized to build this budget optimization system:
+- **Python (v3.8+):** The primary programming language for data analysis and modeling.
+- **Pandas:** Used for data manipulation, imputation of missing values, and exploratory analysis.
+- **NumPy:** Facilitated high-performance numerical computations.
+- **Scikit-learn:** The core library used for building the **Multiple Linear Regression** model and calculating evaluation metrics.
+- **Matplotlib & Seaborn:** Used for generating statistical visualizations, including correlation heatmaps and distribution plots.
+- **Joblib:** Utilized for serializing and saving the trained model for future use.
+
+---
+
+## Steps Performed
+The project was executed through a structured data science pipeline:
+1. **Data Understanding & Loading:** Imported the raw marketing budget dataset and conducted an initial assessment of the variables and distribution.
+2. **Data Cleaning:** Processed the dataset to handle missing values (median imputation), remove duplicates, and validate outliers in spend channels.
+3. **Exploratory Data Analysis (EDA):** Performed statistical analysis and created visualizations (heatmaps, scatter plots) to identify correlations between spend and sales.
+4. **Model Building:** Developed a **Multiple Linear Regression** model by splitting the data into training (80%) and testing (20%) sets.
+5. **Model Evaluation:** Evaluated the model using MAE, RMSE, and R² scores to ensure predictive accuracy and reliability.
+6. **Coefficient Interpretation:** Analyzed model coefficients to quantify the specific ROI (Return on Investment) for each marketing channel.
+7. **Business Strategy Formulation:** Translated statistical insights into actionable budget recommendations for future marketing cycles.
+
+---
+
+## Data Cleaning Summary
 - **Dataset Overview & Summary Statistics**: The dataset consists of 420 rows and 9 columns. The average monthly sales revenue across all campaigns is ~$416k, with a standard deviation of $55k. The spend across channels varies, with TV having the highest variance.
 - **Missing Values**: Found 4 missing values in `SocialMedia_Spend`. These were imputed using the median value to preserve data integrity without skewing the distribution.
 - **Duplicates**: Checked for duplicate rows; none were found.
@@ -44,7 +111,7 @@ The overall quality of the dataset is excellent. With missing values effectively
 
 ---
 
-## 4. Exploratory Data Analysis (EDA) Insights
+## Exploratory Data Analysis (EDA) Insights
 Visualizations for the following analyses are saved in the `images/` directory.
 
 - **Distribution of Sales or Revenue**: 
@@ -63,7 +130,7 @@ Based on the visual EDA, Radio and Search Ads appear to be the primary drivers o
 
 ---
 
-## 5. Regression Model Summary
+## Regression Model Summary
 We built a **Multiple Linear Regression** model using `scikit-learn`.
 - **Inputs**: TV_Spend, Radio_Spend, SocialMedia_Spend, SearchAds_Spend, Influencer_Spend.
 - **Output**: Sales_Revenue.
@@ -71,7 +138,7 @@ We built a **Multiple Linear Regression** model using `scikit-learn`.
 
 ---
 
-## 6. Model Evaluation Results
+## Model Evaluation Results
 The model was evaluated on the 20% test set using standard regression metrics:
 - **Mean Absolute Error (MAE): 19.87**
   - On average, our model's revenue predictions are off by about $19.87k.
@@ -84,7 +151,7 @@ The model was evaluated on the 20% test set using standard regression metrics:
 
 ---
 
-## 7. Coefficient Interpretation & ROI Analysis
+## Coefficient Interpretation & ROI Analysis
 The model generated the following coefficients, which serve as a proxy for the **Return on Ad Spend (ROAS)** for each channel:
 
 1. **Radio_Spend**: `3.41`
@@ -103,7 +170,7 @@ Channels with coefficients greater than 1.0 generate positive gross revenue retu
 
 ---
 
-## 8. Budget Recommendation
+## Budget Recommendation
 From a Business Analyst perspective, the objective is to optimize the marketing mix to maximize total Sales Revenue without necessarily increasing the total marketing budget. Based on our regression coefficients, here are the strategic recommendations:
 
 ### 1. Channels That Should Receive MORE Budget
@@ -135,7 +202,7 @@ From a Business Analyst perspective, the objective is to optimize the marketing 
 
 ---
 
-## 9. How to Run the Project
+## How to Run the Project
 1. Clone this repository to your local machine.
 2. Ensure you have Python installed.
 3. Install the required dependencies:
